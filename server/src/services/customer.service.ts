@@ -6,7 +6,7 @@ import type {
 
 export const createCustomer = async (
   data: CreateCustomerInput,
-  userId: string,
+  userId: string
 ) => {
   const customer = await prisma.customer.create({
     data: {
@@ -29,6 +29,15 @@ export const createCustomer = async (
           role: true,
         },
       },
+      lead: {
+        select: {
+          id: true,
+          companyName: true,
+          contactName: true,
+          source: true,
+          status: true,
+        },
+      },
     },
   });
 
@@ -49,7 +58,15 @@ export const getCustomers = async () => {
           role: true,
         },
       },
-      lead: true,
+      lead: {
+        select: {
+          id: true,
+          companyName: true,
+          contactName: true,
+          source: true,
+          status: true,
+        },
+      },
     },
   });
 };
@@ -66,7 +83,15 @@ export const getCustomerById = async (id: string) => {
           role: true,
         },
       },
-      lead: true,
+      lead: {
+        select: {
+          id: true,
+          companyName: true,
+          contactName: true,
+          source: true,
+          status: true,
+        },
+      },
       opportunities: true,
       activities: true,
     },
@@ -75,7 +100,7 @@ export const getCustomerById = async (id: string) => {
 
 export const updateCustomer = async (
   id: string,
-  data: UpdateCustomerInput,
+  data: UpdateCustomerInput
 ) => {
   return prisma.customer.update({
     where: { id },
@@ -83,35 +108,27 @@ export const updateCustomer = async (
       ...(data.companyName !== undefined && {
         companyName: data.companyName,
       }),
-
       ...(data.contactName !== undefined && {
         contactName: data.contactName,
       }),
-
       ...(data.email !== undefined && {
         email: data.email,
       }),
-
       ...(data.phone !== undefined && {
         phone: data.phone,
       }),
-
       ...(data.industry !== undefined && {
         industry: data.industry,
       }),
-
       ...(data.address !== undefined && {
         address: data.address,
       }),
-
       ...(data.notes !== undefined && {
         notes: data.notes,
       }),
-
       ...(data.assignedToId !== undefined && {
         assignedToId: data.assignedToId,
       }),
-
       ...(data.leadId !== undefined && {
         leadId: data.leadId,
       }),
@@ -125,7 +142,15 @@ export const updateCustomer = async (
           role: true,
         },
       },
-      lead: true,
+      lead: {
+        select: {
+          id: true,
+          companyName: true,
+          contactName: true,
+          source: true,
+          status: true,
+        },
+      },
     },
   });
 };
